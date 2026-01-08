@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fashion Archive - Editorial Layout</title>
+    <style>
+        /* 로고에 마우스를 올렸을 때 효과 */
+.logo {
+    display: inline-block; /* 크기 계산을 위해 추가 */
+    cursor: pointer;
+    transition: all 0.3s ease; /* 효과가 부드럽게 변하도록 설정 */
+}
+
+.logo:hover {
+    opacity: 0.4;         /* 살짝 투명하게 만들기 */
+    letter-spacing: 1px;  /* 자간을 아주 살짝 넓혀서 감각적으로 표현 (선택사항) */
+}
+
+/* 메뉴들(PROJECTS, OBJECTS, LAB)에도 마우스 포인터 효과가 없다면 추가 */
+.nav-links div {
+    cursor: pointer;
+    transition: opacity 0.3s;
+}
+
+.nav-links div:hover {
+    opacity: 0.4;
+}
+        /* 기본 스타일 초기화 */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            background-color: #fff;
+            color: #000;
+            padding: 20px;
+            line-height: 1.2;
+        }
+
+        /* 공통 스타일 */
+        img { width: 100%; height: auto; display: block; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .caption { font-size: 10px; margin-top: 8px; text-transform: uppercase; font-weight: bold; }
+        .sub-caption { font-size: 9px; color: #666; text-transform: uppercase; margin-top: 2px; }
+        section { margin-bottom: 80px; }
+
+        /* 헤더 섹션 */
+        header { text-align: center; margin-bottom: 40px; }
+        .sale-title { font-size: 40px; font-weight: 900; letter-spacing: -1px; }
+        .sale-sub { font-size: 14px; font-weight: bold; margin-bottom: 30px; }
+        .nav-links { display: flex; justify-content: center; gap: 60px; font-size: 24px; font-weight: bold; text-transform: uppercase; }
+
+        /* 그리드 시스템 */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        
+        /* 쇼핑 리스트 섹션 (비대칭 레이아웃) */
+        .shopping-section { display: grid; grid-template-columns: 2fr 1fr; gap: 40px; border-top: 1px solid #000; padding-top: 10px; }
+        .shopping-title { font-size: 16px; font-weight: bold; margin-bottom: 20px; }
+        
+        .side-list { display: flex; flex-direction: column; gap: 20px; }
+        .list-item { display: flex; gap: 10px; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+        .list-item img { width: 60px; height: 80px; object-fit: cover; }
+
+        /* 대형 텍스트 섹션 */
+        .editorial-hero { text-align: center; margin: 100px 0; }
+        .editorial-hero h2 { font-size: 48px; font-weight: 900; letter-spacing: -2px; line-height: 1; margin-bottom: 20px; }
+        .editorial-hero p { font-size: 18px; font-family: 'Georgia', serif; font-style: italic; color: #333; max-width: 700px; margin: 0 auto; }
+
+        /* 푸터 정보 */
+        footer { border-top: 1px solid #000; padding: 20px 0; display: flex; justify-content: space-between; font-size: 10px; font-weight: bold; }
+
+        /* 반응형 */
+        @media (max-width: 768px) {
+            .grid-2, .grid-3, .shopping-section { grid-template-columns: 1fr; }
+            .nav-links { font-size: 18px; gap: 20px; }
+            .editorial-hero h2 { font-size: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="sale-title">STUDIO KANGSEOYEONG</div>
+        <div class="sale-sub">Ongoing Index of Personal Work</div>
+        <div class="nav-links">
+             <div onclick="location.href='projects.html'" style="cursor: pointer;">PROJECTS</div>
+    
+             <div onclick="location.href='objects.html'" style="cursor: pointer;">OBJECTS</div>
+             <div onclick="location.href='lab.html'" style="cursor: pointer;">LAB</div>
+        </div>
+        </div>
+        </div>
+    </header>
+
+    <section class="grid-2">
+        <div class="item">
+            <img src="file:///C:/Users/user/Desktop/seo/3.jpg
+            ">
+            <div class="caption">New Season Arrival</div>
+            <div class="sub-caption">Photography by Archive</div>
+        </div>
+        <div class="item">
+            <img src="file:///C:/Users/user/Desktop/seo/4.jpg" alt="Fashion 2">
+            <div class="caption">Seasonal Footwear</div>
+            <div class="sub-caption">Summer 2024 Collection</div>
+        </div>
+    </section>
+
+    <section class="grid-3">
+        <div class="item">
+            <img src="https://i.pinimg.com/736x/f0/e9/cd/f0e9cdc0791fd83e55e00c5f973d99d6.jpg" alt="Item 1">
+            <div class="caption">Object Theory</div>
+        </div>
+        <div class="item">
+            <img src="https://i.pinimg.com/736x/37/6f/24/376f2494fb1a868abef96e8a9467d4a9.jpg" alt="Item 2">
+            <div class="caption">Modernist Apparel</div>
+        </div>
+        <div class="item">
+            <img src="https://i.pinimg.com/736x/7f/4b/63/7f4b637f03c9321e5a9f11a0ba778db9.jpg" alt="Item 3">
+            <div class="caption">Visual Journal</div>
+        </div>
+    </section>
+
+    <section class="shopping-section">
+        <div class="main-feature">
+            <div class="shopping-title">FEATURED STORY</div>
+            <img src="https://via.placeholder.com/800x1000/cccccc/000000?text=Main+Feature" alt="Main Feature">
+            <div class="caption">The Evolution of Digital Fashion Fandom</div>
+        </div>
+        <div class="side-list">
+            <div class="shopping-title">SHOPPING LIST</div>
+            <div class="list-item">
+                <img src="https://via.placeholder.com/60/eeeeee" alt="Thumb">
+                <div><div class="caption">Product A</div><div class="sub-caption">$450</div></div>
+            </div>
+            <div class="list-item">
+                <img src="https://via.placeholder.com/60/eeeeee" alt="Thumb">
+                <div><div class="caption">Product B</div><div class="sub-caption">$210</div></div>
+            </div>
+            <div class="list-item">
+                <img src="https://via.placeholder.com/60/eeeeee" alt="Thumb">
+                <div><div class="caption">Product C</div><div class="sub-caption">$890</div></div>
+            </div>
+            <div class="list-item">
+                <img src="https://via.placeholder.com/60/eeeeee" alt="Thumb">
+                <div><div class="caption">Product D</div><div class="sub-caption">$1,200</div></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="editorial-hero">
+        <h2>THE USERS WHO OVERTOOK THE MACHINE</h2>
+        <p>A relatively brief, entirely incomplete history of our ever-evolving online fashion fandom.</p>
+    </section>
+
+    <section class="grid-3">
+        <div class="item">
+            <img src="https://via.placeholder.com/400x600/000000/ffffff?text=BTM+1" alt="Bottom 1">
+            <div class="caption">Archive Vol. 01</div>
+        </div>
+        <div class="item">
+            <img src="https://via.placeholder.com/400x600/333333/ffffff?text=BTM+2" alt="Bottom 2">
+            <div class="caption">Archive Vol. 02</div>
+        </div>
+        <div class="item">
+            <img src="https://via.placeholder.com/400x600/666666/ffffff?text=BTM+3" alt="Bottom 3">
+            <div class="caption">Archive Vol. 03</div>
+        </div>
+    </section>
+
+    <footer>
+        <div>SSENSE ARCHIVE</div>
+        <div>2024 ALL RIGHTS RESERVED</div>
+    </footer>
+</div>
+
+</body>
+</html>
